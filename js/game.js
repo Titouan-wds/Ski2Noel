@@ -425,9 +425,13 @@
     /* le bar : on le traverse ou on le longe ; dedans, trois rangées de cadeaux */
     _p_bar() {
       const v = speedAt(this.genW), c = clamp(this.path, 1, 4);
-      this.path = c; this.genW += v * 0.9;
+      const noBar = this.player && this.player.noBar;
+      // pour un joueur sans bar, le passage garanti contourne le chalet
+      this.path = noBar ? (c <= 2 ? c + 2 : c - 2) : c;
+      this.genW += v * 0.9;
       this.objs.push({ t: 'bar', x: laneX(c), lane: c, w: this.genW, len: BAR_L });
       for (const l of [c - 1, c, c + 1]) this._gifts(l, this.genW + 1, this.genW + BAR_L - 1);
+      if (noBar) this._gifts(this.path, this.genW + 1, this.genW + BAR_L - 1);   // cadeaux qui guident le contournement
       this.genW += BAR_L + v * 0.7;
       this.soft = this.genW + v * 10.5;                    // obstacles plus espacés le temps de dessoûler
       this.nextBar = this.genW + rand(600, 850); this.nextBoat = Math.max(this.nextBoat, this.genW + 90);
@@ -535,8 +539,20 @@
     _bar(o, z) {
       const inside = Math.abs(this.lane - o.lane) <= 1 && this.py < 1.2 && this.fly <= 0;
       if (z < 0 && z + o.len > 0) {
-        if (!this.inBar && inside && z > -2) {
+        if (!this.inBar && inside && z > -2 && !o.refused) {
           if (this.fx.voilier > 0) { this._smash({ kind: 'chalet', x: o.x, len: o.len, h: 1.6 }, z); this._smash({ kind: 'chalet', x: o.x + 1, len: o.len, h: 1.6 }, z); return true; }
+          if (this.player && this.player.noBar) {
+            // entrée refusée (moins de 18 ans) : écart latéral, sans chute ni fin de partie
+            o.refused = true;
+            const sides = this.lane <= o.lane ? [o.lane - 2, o.lane + 2] : [o.lane + 2, o.lane - 2];
+            const to = sides.map((l) => clamp(l, 0, LANES - 1)).find((l) => Math.abs(l - o.lane) > 1);
+            if (to !== undefined) { this.lane = to; this.prevLane = to; }
+            this.slow = Math.max(this.slow, 0.5);
+            this.shake = Math.max(this.shake, 0.35);
+            this._snd('bump'); this._buzz(30);
+            this._call('onEvent', 'noBar');
+            return false;
+          }
           this.inBar = o; this._snd('cheers');
         }
       } else if (this.inBar === o && z + o.len <= 0) {

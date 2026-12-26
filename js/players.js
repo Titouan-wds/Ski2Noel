@@ -12,6 +12,9 @@
      remplace visuellement les cadeaux pour ce joueur (ex. 'ecuelles').
    monture : optionnel, nom d'un sprite animé (tableau de frames) qui
      remplace le traîneau pendant le vol (ex. 'rene').
+   noBar : optionnel, true = entrée du bar refusée (moins de 18 ans) :
+     le passage garanti contourne le chalet et toute entrée est écartée
+     latéralement, sans chute ni fin de partie.
    look  : couleurs du skieur vu de dos sur la piste.
      hair   [base, ombre, reflet]      style  court | pique | queue |
      fleur  true = fleur dans les cheveux   boucle | milong | long | chien
@@ -26,7 +29,7 @@
    puis ajouter une ligne ci-dessous.
    ============================================================ */
 const PLAYERS = [
-  { h: '19yzucx', photo: 'p1.png', monture: 'rene', look: {
+  { h: '19yzucx', photo: 'p1.png', monture: 'rene', noBar: true, look: {
     hair: ['#4a3128', '#33211d', '#6d4a3a'], style: 'queue', skin: ['#eeb18a', '#d18f6b'], eyes: '#6b412c',
     top: ['#d9a066', '#b97f4b'], motif: 'leopard', scarf: ['#d8322f', '#a11f2b'], pants: ['#34416e', '#252f54'], ski: '#d8322f' } },
   { h: 'i817be', photo: 'p2.png', look: {

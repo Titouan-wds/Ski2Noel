@@ -64,6 +64,9 @@ Pour ajouter un joueur :
    et `monture` (sprite animé remplaçant le traîneau pendant le vol, ex. `rene`).
    Les textes d'interface (« cadeaux » → « croquettes », toast du bonus) suivent
    automatiquement la variante choisie.
+   `noBar: true` refuse l'entrée du bar (moins de 18 ans) : le passage garanti
+   contourne le chalet, toute entrée est écartée latéralement **sans chute ni
+   fin de partie**, et un toast l'annonce.
 
 ## Régler la difficulté
 
@@ -84,7 +87,7 @@ python3 -m http.server 8000
 ```
 
 Aucune dépendance ni étape de construction. Une mise à jour de la branche `main`
-met le jeu en ligne. Après une modification, augmenter le numéro `?v=9` dans `index.html`
+met le jeu en ligne. Après une modification, augmenter le numéro `?v=10` dans `index.html`
 pour que les téléphones chargent la nouvelle version.
 
 ## Fichiers

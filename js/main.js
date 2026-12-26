@@ -105,7 +105,7 @@
         || (monture ? 'Renne : en selle !' : 'Traîneau du Père Noël');
       toast(txt, k === 'traineau' && monture ? monture[0] : k);
     },
-    onEvent(k) { if (k === 'stumble') toast('Le yéti est sur tes talons !', 'yeti'); if (k === 'shield') toast('Boule à neige brisée', 'bouclier'); if (k === 'ivre') toast('Vin chaud : ça tangue !', 'ivre'); },
+    onEvent(k) { if (k === 'stumble') toast('Le yéti est sur tes talons !', 'yeti'); if (k === 'shield') toast('Boule à neige brisée', 'bouclier'); if (k === 'ivre') toast('Vin chaud : ça tangue !', 'ivre'); if (k === 'noBar') toast('Moins de 18 ans : on contourne le bar !', 'mug'); },
     onLevel(lv) { toast(lv.name + ' : ça se raidit !', disc(game.level)); },
     onCrash() { Sound.music(false); },
     onOver: over,
