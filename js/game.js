@@ -775,7 +775,10 @@
       if (o.t === 'gift' || o.t === 'pow') {
         const bob = 0.12 + 0.07 * Math.sin(this.time * 5 + o.w);
         if (o.y < 0.2) this._shadow(o.x, z, o.t === 'gift' ? 0.24 : 0.36, 0.2);
-        this._sprite(o.t === 'gift' ? Sprites.gifts[o.skin] : Sprites[o.kind], o.x, o.y + bob, z, o.t === 'gift' ? 0.86 : 1.05);
+        // variante de cadeau propre au joueur (ex. écuelles de croquettes)
+        const set = o.t === 'gift' && this.player && this.player.giftSprite && Sprites[this.player.giftSprite]
+          ? Sprites[this.player.giftSprite] : Sprites.gifts;
+        this._sprite(o.t === 'gift' ? set[o.skin % set.length] : Sprites[o.kind], o.x, o.y + bob, z, o.t === 'gift' ? 0.86 : 1.05);
         return;
       }
       if (o.t === 'ramp') return this._ramp(o, this._z(o));
@@ -958,7 +961,18 @@
       g.save();
       g.imageSmoothingEnabled = false;
       g.translate(X, Y);
-      if (this.fly > 0) { const S = Sprites.sleigh, k = u * 1.15; g.drawImage(S, -S.width * k / 2, -S.height * k * 0.62, S.width * k, S.height * k); }
+      // monture perso du joueur (ex. renne chevauché) à la place du traîneau
+      const monture = this.player && this.player.monture && Sprites[this.player.monture] ? Sprites[this.player.monture] : null;
+      if (this.fly > 0) {
+        if (monture) {
+          const R = monture[Math.floor(this.time * 9) % monture.length], k = u * 1.25;
+          const bob = Math.sin(this.time * 9) * u * 1.5;
+          g.drawImage(R, -R.width * k / 2, -R.height * k * 0.72 + bob, R.width * k, R.height * k);
+        } else {
+          const S = Sprites.sleigh, k = u * 1.15;
+          g.drawImage(S, -S.width * k / 2, -S.height * k * 0.62, S.width * k, S.height * k);
+        }
+      }
       if (boat) {                                          // mât et voile devant lui, coque derrière
         g.rotate(clamp(this.vx * 0.035, -0.25, 0.25) + 0.045 * Math.sin(this.time * 5));
         if (this.fx.voilier < 1 && Math.floor(this.time * 10) % 2) g.globalAlpha = 0.6;
@@ -976,7 +990,7 @@
       else sq = 1 + Math.sin(this.time * 13) * 0.012;
       g.translate(0, down ? -w * 0.25 : 0); g.rotate(rot); g.scale(1, sq);
       if (blink) g.globalAlpha = 0.45;
-      g.drawImage(spr, -w / 2, down ? -h * 0.6 : -h + u * 2 - (this.fly > 0 ? h * 0.2 : 0), w, h);
+      g.drawImage(spr, -w / 2, down ? -h * 0.6 : -h + u * 2 - (this.fly > 0 ? h * (monture ? 0.34 : 0.2) : 0), w, h);
       g.restore();
       if (down) for (let k = 0; k < 3; k++) { const a = this.time * 4 + k * 2.1; g.drawImage(Sprites.star, X + Math.cos(a) * s * 0.55 - 9, Y - s * 0.95 + Math.sin(a) * s * 0.16, 18, 18); }
       if (this.tipsy > 0.2 && !down) {                      // petites bulles, et le hoquet

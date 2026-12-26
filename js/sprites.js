@@ -316,6 +316,49 @@
     return a.outline().canvas();
   }
 
+  /* ---------- Écuelle de croquettes (variante de cadeau par joueur) ---------- */
+  function ell(a, cx, cy, rx, ry, col) {
+    for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) {
+      if (rx * rx * y * y + ry * ry * x * x <= rx * rx * ry * ry) a.p(cx + x, cy + y, col);
+    }
+  }
+  function ecuelle(B, D, R) {                              // 18 x 14 : écuelle pleine de croquettes
+    const a = new Art(18, 14), K = ['#8a5a2b', '#a9713a', '#6b4423'];
+    const kib = [[5, 1], [8, 0], [11, 1], [3, 2], [6, 2], [9, 2], [12, 2], [14, 2], [2, 3], [5, 3], [8, 3], [11, 3], [13, 3], [4, 4], [7, 4], [10, 4], [12, 4]];
+    kib.forEach(([x, y], i) => a.r(x, y, x + 1, y + 1, K[i % 3]));
+    a.r(1, 5, 16, 6, R);                                   // rebord clair
+    for (let y = 7; y <= 11; y++) {                        // corps en trapèze
+      const w = 7 - Math.floor((y - 7) / 2);
+      a.r(9 - w, y, 8 + w, y, B);
+      a.r(9 + Math.floor(w / 2), y, 8 + w, y, D);          // ombre à droite
+    }
+    a.r(6, 12, 11, 13, D);                                 // pied
+    return a.outline().canvas();
+  }
+  const ecuelles = [['#d8322f', '#a11f2b', '#ef6a5a'], ['#3f78d8', '#2b559f', '#7ea6ea'], ['#2f9e5b', '#1d7043', '#7cc79b']].map((c) => ecuelle(...c));
+
+  /* ---------- Renne (monture, 2 frames de trot), vu de dos ---------- */
+  function reneFrame(frame) {                             // 36 x 30
+    const a = new Art(36, 30), B = '#8a5a2b', b = '#6b4423', L = '#a9713a';
+    const A = '#d9b38c', W = '#f4f1ea', R = '#d8322f', Y = '#ffd84d', H = '#2b1a24';
+    a.r(13, 2, 14, 6, A).r(10, 0, 11, 3, A).r(15, 1, 16, 2, A);   // bois gauche
+    a.r(21, 2, 22, 6, A).r(24, 0, 25, 3, A).r(19, 1, 20, 2, A);   // bois droit
+    ell(a, 12, 8, 2, 2, B); ell(a, 24, 8, 2, 2, B);               // oreilles
+    ell(a, 18, 9, 5, 4, B); ell(a, 18, 11, 3, 2, L);              // tête
+    a.r(15, 12, 21, 14, B);                                       // cou
+    ell(a, 18, 18, 11, 7, B);                                     // corps
+    ell(a, 18, 21, 9, 4, b);                                      // ombre du ventre
+    ell(a, 18, 19, 4, 3, W);                                      // patch clair
+    ell(a, 18, 23, 2, 2, W);                                      // queue
+    a.r(7, 14, 29, 16, R).r(16, 14, 20, 16, Y);                   // harnais + boucle
+    const legs = frame === 0
+      ? [[9, 24, 2, 5], [14, 25, 2, 4], [21, 25, 2, 4], [26, 24, 2, 5]]
+      : [[8, 25, 2, 4], [15, 24, 2, 5], [20, 24, 2, 5], [27, 25, 2, 4]];
+    legs.forEach(([x, y, w, h]) => { a.r(x, y, x + w - 1, y + h - 1, b); a.r(x, y + h - 2, x + w - 1, y + h - 1, H); });
+    return a.outline().canvas();
+  }
+  const rene = [reneFrame(0), reneFrame(1)];
+
   /* ---------- Bord de piste ---------- */
   function pole(col) {                                   // 8 x 30 : balise à la couleur de la piste
     const a = new Art(8, 30);
@@ -372,7 +415,7 @@
   window.Sprites = {
     skier, portrait,
     yeti: yeti(), sapin: tree(true), pin: tree(false), bonhomme: snowman(), rocher: rock(), barriere: barrier(),
-    chalet: chaletFront(), dameuse: groomerFront(), gifts, sleigh: sleigh(),
+    chalet: chaletFront(), dameuse: groomerFront(), gifts, ecuelles, sleigh: sleigh(), rene,
     aimant: power('aimant'), double: power('double'), bouclier: power('bouclier'), traineau: power('traineau'), ivre: power('ivre'), voilier: power('voilier'),
     sail: sail(), hull: hull(), mug: mug(),
     poles: PISTES.map(pole), discs: PISTES.map(disc), lantern: lantern(), cabin: cabin(), star: star(), santa: santa(),

@@ -8,6 +8,10 @@
    (« Salut … ! ») utilise le texte saisi, pas une donnée stockée.
 
    photo : portrait dans avatars/ sous un nom de fichier neutre.
+   giftSprite : optionnel, nom d'un set de sprites (dans js/sprites.js) qui
+     remplace visuellement les cadeaux pour ce joueur (ex. 'ecuelles').
+   monture : optionnel, nom d'un sprite animé (tableau de frames) qui
+     remplace le traîneau pendant le vol (ex. 'rene').
    look  : couleurs du skieur vu de dos sur la piste.
      hair   [base, ombre, reflet]      style  court | pique | queue |
      fleur  true = fleur dans les cheveux   boucle | milong | long | chien
@@ -22,7 +26,7 @@
    puis ajouter une ligne ci-dessous.
    ============================================================ */
 const PLAYERS = [
-  { h: '19yzucx', photo: 'p1.png', look: {
+  { h: '19yzucx', photo: 'p1.png', monture: 'rene', look: {
     hair: ['#4a3128', '#33211d', '#6d4a3a'], style: 'queue', skin: ['#eeb18a', '#d18f6b'], eyes: '#6b412c',
     top: ['#d9a066', '#b97f4b'], motif: 'leopard', scarf: ['#d8322f', '#a11f2b'], pants: ['#34416e', '#252f54'], ski: '#d8322f' } },
   { h: 'i817be', photo: 'p2.png', look: {
@@ -37,7 +41,7 @@ const PLAYERS = [
   { h: '4wpkap', photo: 'p5.png', look: {
     hair: ['#7d5a3a', '#5d412a', '#a57d52'], style: 'court', skin: ['#eeb088', '#d08c67'], eyes: '#5f93b5',
     top: ['#f4f1ea', '#c3c6d2'], motif: 'sapins', scarf: ['#2f9e5b', '#1d7043'], pants: ['#8a3040', '#64202e'], ski: '#2f9e5b' } },
-  { h: '1n73shj', photo: 'p6.png', look: {
+  { h: '1n73shj', photo: 'p6.png', giftSprite: 'ecuelles', look: {
     hair: ['#d3a05c', '#b07f43', '#ecca8b'], style: 'chien', skin: ['#ecca8b', '#cfa465'], eyes: '#2b1f22',
     top: ['#ecca8b', '#cfa465'], motif: 'aucun', scarf: ['#d8322f', '#a11f2b'], pants: ['#ecca8b', '#cfa465'], ski: '#7a4fb0' } },
   { h: '15gh1ed', photo: 'p7.png', look: {

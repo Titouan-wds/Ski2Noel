@@ -75,6 +75,17 @@
     canvas.width = spr.width; canvas.height = spr.height;
     canvas.getContext('2d').drawImage(spr, 0, 0);
   }
+  /* Variantes visuelles par joueur (cadeaux, monture) — voir players.js */
+  const giftSet = () => (player && player.giftSprite && Sprites[player.giftSprite]) || Sprites.gifts;
+  const motCadeaux = () => (player && player.giftSprite ? 'croquettes' : 'cadeaux');
+  function paintPlayerIcons() {
+    document.querySelectorAll('canvas[data-spr="gift"]').forEach((c) => paint(c, giftSet()[0]));
+    const fxT = $('fx-traineau').querySelector('canvas');
+    if (fxT) paint(fxT, player && player.monture && Sprites[player.monture] ? Sprites[player.monture][0] : Sprites.traineau);
+    const lg = $('lbl-gifts'), lb = $('lbl-bank');
+    if (lg) lg.textContent = cap(motCadeaux());
+    if (lb) lb.textContent = cap(motCadeaux()) + ' en réserve';
+  }
   document.querySelectorAll('canvas[data-spr]').forEach((c) => { const k = c.dataset.spr; paint(c, k === 'gift' ? Sprites.gifts[0] : Sprites[k]); });
 
   /* ---------- jeu ---------- */
@@ -88,7 +99,12 @@
       Sound.music(true);
     },
     onPause() { missions($('pause-missions')); $('ov-pause').hidden = false; Sound.music(false); },
-    onPower(k) { toast({ aimant: 'Aimant à cadeaux', double: 'Score doublé', bouclier: 'Boule à neige : un choc paré', traineau: 'Traîneau du Père Noël', voilier: 'Voilier : fonce dans le tas !' }[k], k); },
+    onPower(k) {
+      const monture = player && player.monture && Sprites[player.monture];
+      const txt = { aimant: 'Aimant à ' + motCadeaux(), double: 'Score doublé', bouclier: 'Boule à neige : un choc paré', voilier: 'Voilier : fonce dans le tas !' }[k]
+        || (monture ? 'Renne : en selle !' : 'Traîneau du Père Noël');
+      toast(txt, k === 'traineau' && monture ? monture[0] : k);
+    },
     onEvent(k) { if (k === 'stumble') toast('Le yéti est sur tes talons !', 'yeti'); if (k === 'shield') toast('Boule à neige brisée', 'bouclier'); if (k === 'ivre') toast('Vin chaud : ça tangue !', 'ivre'); },
     onLevel(lv) { toast(lv.name + ' : ça se raidit !', disc(game.level)); },
     onCrash() { Sound.music(false); },
@@ -112,7 +128,7 @@
     }
     if (g.dist > 40 && !$('hint').hidden) $('hint').hidden = true;
     if (player && counted) missionsOf(save.set).forEach((m, i) => {
-      if (!toldDone[i] && progress(m, i, g.stats) >= m.n) { toldDone[i] = true; Sound.win(); toast('Mission réussie : ' + m.txt, 'star'); }
+      if (!toldDone[i] && progress(m, i, g.stats) >= m.n) { toldDone[i] = true; Sound.win(); toast('Mission réussie : ' + m.txt.replace(/cadeaux/g, motCadeaux()), 'star'); }
     });
   }
   function progress(m, i, stats) {
@@ -134,7 +150,7 @@
     missionsOf(save.set).forEach((m, i) => {
       const v = Math.min(m.n, Math.floor(progress(m, i, stats || (game.state === 'home' || !counted ? null : game.stats)))), li = document.createElement('li');
       const a = document.createElement('span'), b = document.createElement('b');
-      a.textContent = m.txt; b.textContent = v >= m.n ? 'OK' : `${fmt(v)}/${fmt(m.n)}`;
+      a.textContent = m.txt.replace(/cadeaux/g, motCadeaux()); b.textContent = v >= m.n ? 'OK' : `${fmt(v)}/${fmt(m.n)}`;
       li.className = v >= m.n ? 'done' : ''; li.append(a, b); box.append(li);
     });
   }
@@ -149,6 +165,7 @@
     game.setPlayer(player); game.mult = save.set + 1;
     $('home').hidden = true; $('ov-over').hidden = true; $('ov-pause').hidden = true; $('toast').hidden = true; $('hud').hidden = false;
     paint($('hud-face'), player.portrait);
+    paintPlayerIcons();
     $('hint').hidden = false;
     Sound.tempo = 1;
     game.start();
@@ -213,6 +230,7 @@
   /* ---------- accueil ---------- */
   function showPlayer() {
     paint($('home-face'), player.portrait);
+    paintPlayerIcons();
     $('home-name').textContent = 'Salut ' + player.name + '\u00a0!';
     $('home-best').textContent = save.best ? 'Record ' + fmt(save.best) : 'Première descente';
     $('home-mult').textContent = 'x' + (save.set + 1);

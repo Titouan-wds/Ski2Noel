@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="avatars/p6.png">
 <link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -83,7 +83,7 @@
     <p class="piste"><canvas id="over-piste" class="px"></canvas><span id="over-level-name"></span></p>
     <dl>
       <div><dt>Distance</dt><dd id="over-dist"></dd></div>
-      <div><dt>Cadeaux</dt><dd id="over-gifts"></dd></div>
+      <div><dt id="lbl-gifts">Cadeaux</dt><dd id="over-gifts"></dd></div>
       <div><dt>Record</dt><dd id="over-best"></dd></div>
     </dl>
     <p id="over-level" hidden></p>
@@ -91,16 +91,16 @@
     <button id="btn-revive" class="btn gold" type="button">Continuer <canvas class="px" data-spr="gift"></canvas><span id="revive-cost">50</span></button>
     <button id="btn-again" class="btn go" type="button">Rejouer</button>
     <button id="over-home" class="btn small" type="button">Accueil</button>
-    <p class="bank">Cadeaux en réserve : <b id="over-bank">0</b></p>
+    <p class="bank"><span id="lbl-bank">Cadeaux en réserve</span> : <b id="over-bank">0</b></p>
   </section>
 </div>
 
 <div id="errbar" role="alert" hidden></div>
 
-<script src="js/players.js?v=8"></script>
-<script src="js/sprites.js?v=8"></script>
-<script src="js/audio.js?v=8"></script>
-<script src="js/game.js?v=8"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/players.js?v=9"></script>
+<script src="js/sprites.js?v=9"></script>
+<script src="js/audio.js?v=9"></script>
+<script src="js/game.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>

@@ -59,6 +59,11 @@ Pour ajouter un joueur :
 1. déposer son portrait carré en pixel art dans `avatars/` sous un nom neutre (`p8.png`…) ;
 2. calculer `nameHash(norm(prénom))` (fonctions dans `js/main.js`) ;
 3. copier une ligne de `js/players.js` et renseigner `h` (empreinte), `photo` et `look`.
+4. options visuelles par joueur (toujours clés par empreinte) : `giftSprite`
+   (set de sprites de `js/sprites.js` remplaçant les cadeaux, ex. `ecuelles`)
+   et `monture` (sprite animé remplaçant le traîneau pendant le vol, ex. `rene`).
+   Les textes d'interface (« cadeaux » → « croquettes », toast du bonus) suivent
+   automatiquement la variante choisie.
 
 ## Régler la difficulté
 
@@ -79,7 +84,7 @@ python3 -m http.server 8000
 ```
 
 Aucune dépendance ni étape de construction. Une mise à jour de la branche `main`
-met le jeu en ligne. Après une modification, augmenter le numéro `?v=8` dans `index.html`
+met le jeu en ligne. Après une modification, augmenter le numéro `?v=9` dans `index.html`
 pour que les téléphones chargent la nouvelle version.
 
 ## Fichiers
